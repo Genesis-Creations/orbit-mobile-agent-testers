@@ -41,15 +41,28 @@ Web (the site in the phone's browser)
   crashes twice, or after 4 different attempts on the same blocked step.
 - Write everything under `results/<persona>/`. Nothing else.
 
-## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
+## What to check (Orbit — work-management web app)
+Orbit organises work as Workspace → Spaces → Folders / Subfolders → Lists → Tasks.
+Each List has List view and Board view. Without an account, data stays in the browser.
+With an account on Orbit's server, a workspace is shared with people you invite.
+
+Prefer **guest / no-account** use unless your persona goal says to sign up. If you sign up,
+use only the persona `email` or `success+<persona>@simulator.amazonses.com` — never a real inbox.
+
+1. First load: reach a usable main workspace (sidebar + a List or empty state) without help.
 2. The persona's goal (personas.json, `goal`).
-3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast.
-4. Error and empty states: no network answer, empty lists, wrong input.
-5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
+3. Core paths: open or create a Space/List, add a task, open the task panel, switch List ↔ Board,
+   rename via obvious UI, use search if visible (often Ctrl/Cmd+K on desktop — on phone look for
+   a search control). Theme toggle (moon/sun) if present.
+4. Layout on THIS device: cut text, controls under the browser chrome or home bar, keyboard
+   covering fields, dark mode contrast, large text / increased contrast / reduced motion.
+5. Error and empty states: empty lists, cancelled dialogs, wrong or very long input in names.
+6. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
    name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
    each kind once, with the screens where you saw it: minor, unless it stops a task.
+
+Out of scope for this brief: production deploy, SSO/SCIM admin, real file uploads to S3,
+real calendar/Drive pickers that need OAuth, and anything that needs a real email inbox.
 
 ## Final report
 Write both files with the Write tool (writing through the shell is blocked).
